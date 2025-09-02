@@ -1,0 +1,35 @@
+package duck;
+
+import flybehavior.FlyBehavior;
+import quackbehavior.QuackBehavior;
+
+public abstract class Duck {
+    // Corrección: se escriben bien los nombres
+    protected FlyBehavior flyBehavior;
+    protected QuackBehavior quackBehavior;
+
+    public Duck() {}
+
+    public abstract void display();
+
+    public void performFly() {
+        flyBehavior.fly();
+    }
+
+    public void performQuack() {
+        quackBehavior.quack();
+    }
+
+    public void swim() {
+        System.out.println("All ducks float, even decoys!");
+    }
+
+    // Permite cambiar comportamiento en tiempo de ejecución
+    public void setFlyBehavior(FlyBehavior fb) {
+        flyBehavior = fb;
+    }
+
+    public void setQuackBehavior(QuackBehavior qb) {
+        quackBehavior = qb;
+    }
+}
